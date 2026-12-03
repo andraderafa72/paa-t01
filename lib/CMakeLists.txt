@@ -4,6 +4,7 @@ add_library(paa_lib
   greedy/greedy.cpp
   local_search/local_search.cpp
   improved/improved.cpp
+  simulated_annealing/simulated_annealing.cpp
   branch_and_bound/assignment.cpp
   branch_and_bound/branch_and_bound.cpp
 )

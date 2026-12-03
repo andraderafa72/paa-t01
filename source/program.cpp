@@ -5,6 +5,7 @@
 #include "greedy/greedy.h"
 #include "improved/improved.h"
 #include "local_search/local_search.h"
+#include "simulated_annealing/simulated_annealing.h"
 
 #include <algorithm>
 #include <cctype>
@@ -172,6 +173,9 @@ std::string algorithm_slug(const std::string& name) {
   if (name.find("Busca") != std::string::npos) {
     return "busca-local";
   }
+  if (name.find("Recozimento") != std::string::npos) {
+    return "recozimento";
+  }
   if (name.find("Heur") != std::string::npos) {
     return "heuristica";
   }
@@ -301,6 +305,10 @@ void Program::initialize(int argc, char* argv[]) {
     std::cerr << "Falha na checagem do Branch and Bound.\n";
     std::exit(1);
   }
+  if (!warehouse::annealing_self_check()) {
+    std::cerr << "Falha na checagem do recozimento simulado.\n";
+    std::exit(1);
+  }
 
   if (exact_mode) {
     try {
@@ -360,6 +368,8 @@ void Program::execute_algorithm() {
     m_result = warehouse::run_local_search(m_instance, report_search_progress);
   } else if (m_state == State::RunningImproved) {
     m_result = warehouse::run_improved(m_instance, report_search_progress);
+  } else if (m_state == State::RunningAnnealing) {
+    m_result = warehouse::run_simulated_annealing(m_instance, 1);
   } else if (m_state == State::RunningExact) {
     const int seconds = read_limit_seconds();
     if (seconds < 0) {
@@ -562,6 +572,7 @@ void Program::process_events() {
   if (m_state == State::RunningGreedy
       || m_state == State::RunningLocalSearch
       || m_state == State::RunningImproved
+      || m_state == State::RunningAnnealing
       || m_state == State::RunningExact) {
     execute_algorithm();
     return;
@@ -600,6 +611,7 @@ void Program::update() {
         && (m_selected == MenuOption::Greedy
             || m_selected == MenuOption::LocalSearch
             || m_selected == MenuOption::Improved
+            || m_selected == MenuOption::Annealing
             || m_selected == MenuOption::Exact)) {
       m_error = "Carregue uma instância antes de executar.";
       return;
@@ -623,6 +635,9 @@ void Program::update() {
       break;
     case MenuOption::Improved:
       m_state = State::RunningImproved;
+      break;
+    case MenuOption::Annealing:
+      m_state = State::RunningAnnealing;
       break;
     case MenuOption::Exact:
       m_state = State::RunningExact;
@@ -651,6 +666,7 @@ void Program::update() {
   if (m_state == State::RunningGreedy
       || m_state == State::RunningLocalSearch
       || m_state == State::RunningImproved
+      || m_state == State::RunningAnnealing
       || m_state == State::RunningExact) {
     m_state = m_has_result ? State::ShowingResult : State::ReadingMenu;
     return;
@@ -674,6 +690,7 @@ void Program::render() const {
   } else if (m_state == State::RunningGreedy
              || m_state == State::RunningLocalSearch
              || m_state == State::RunningImproved
+             || m_state == State::RunningAnnealing
              || m_state == State::RunningExact
              || m_state == State::Comparing) {
     print_running();
@@ -800,12 +817,13 @@ void Program::print_menu() const {
   print_row("2. Guloso por frequência");
   print_row("3. Busca local por trocas");
   print_row("4. Heurística aprimorada");
-  print_row("5. Branch and Bound");
-  print_row("6. Comparar heurística e ótimo");
-  print_row("7. Mostrar resultado");
-  print_row("8. Ver log de resultados");
-  print_row("9. Ajuda");
-  print_row("10. Sair");
+  print_row("5. Recozimento simulado");
+  print_row("6. Branch and Bound");
+  print_row("7. Comparar heurística e ótimo");
+  print_row("8. Mostrar resultado");
+  print_row("9. Ver log de resultados");
+  print_row("10. Ajuda");
+  print_row("11. Sair");
   print_row("");
   print_row("Tempos de execução");
   if (m_times.empty()) {
@@ -844,6 +862,8 @@ void Program::print_running() const {
     name = "Busca local por trocas";
   } else if (m_state == State::RunningImproved) {
     name = "Heurística aprimorada";
+  } else if (m_state == State::RunningAnnealing) {
+    name = "Recozimento simulado";
   } else if (m_state == State::RunningExact) {
     name = "Branch and Bound";
   } else if (m_state == State::Comparing) {
@@ -932,7 +952,9 @@ void Program::run_comparison() {
   std::ostringstream table;
   table << std::fixed;
   table << "instancia | n | guloso | busca local | heuristica | exato | "
-        << "gap guloso % | gap busca % | gap heuristica % | nos | podas | tempo ms | status\n";
+        << "recozimento melhor | recozimento media | recozimento pior | "
+        << "gap guloso % | gap busca % | gap heuristica % | gap recozimento % | "
+        << "nos | podas | tempo ms | status\n";
 
   struct Pending {
     std::string label;
@@ -973,6 +995,28 @@ void Program::run_comparison() {
       << " produtos)\n" << RESET << std::flush;
     const warehouse::ExactResult result = warehouse::run_branch_and_bound(
       instance, report_bound_progress, seconds);
+    double sa_best = 0;
+    double sa_worst = 0;
+    double sa_sum = 0;
+    std::cout << YELLOW << ">>> recozimento, 10 sementes\n" << RESET << std::flush;
+    for (int seed = 1; seed <= 10; ++seed) {
+      const warehouse::AllocationResult annealed = warehouse::run_simulated_annealing(
+        instance, static_cast<std::uint32_t>(seed));
+      if (seed == 1) {
+        sa_best = annealed.total_cost;
+        sa_worst = annealed.total_cost;
+      } else if (annealed.total_cost < sa_best) {
+        sa_best = annealed.total_cost;
+      } else if (annealed.total_cost > sa_worst) {
+        sa_worst = annealed.total_cost;
+      }
+      sa_sum += annealed.total_cost;
+    }
+    const double sa_mean = sa_sum / 10.0;
+    double sa_gap = 0;
+    if (result.solution.valid && result.solution.total_cost > 1e-9) {
+      sa_gap = (sa_best - result.solution.total_cost) / result.solution.total_cost * 100.0;
+    }
     const char* status = "sem solucao";
     if (result.optimal) {
       status = "otimo";
@@ -985,10 +1029,14 @@ void Program::run_comparison() {
           << result.local_cost << " | "
           << result.heuristic_cost << " | "
           << result.solution.total_cost << " | "
+          << sa_best << " | "
+          << sa_mean << " | "
+          << sa_worst << " | "
           << std::setprecision(2)
           << result.gap_greedy << (result.certified ? "" : "*") << " | "
           << result.gap_local << (result.certified ? "" : "*") << " | "
           << result.gap_heuristic << (result.certified ? "" : "*") << " | "
+          << sa_gap << (result.certified ? "" : "*") << " | "
           << result.nodes << " | "
           << result.pruned << " | "
           << std::setprecision(1) << result.solution.elapsed_ms << " | "
@@ -1072,12 +1120,13 @@ void Program::print_help() const {
   print_row("2. Guloso por frequência.");
   print_row("3. Busca local por trocas, recálculo completo.");
   print_row("4. Heurística com custo incremental.");
-  print_row("5. Branch and Bound. Pede o limite em segundos.");
-  print_row("6. Compara nas pastas armazem, n8, n10, n12, n15 e n20.");
-  print_row("7. Mostra o último posicionamento e o tempo.");
-  print_row("8. Mostra o log gravado em resultados/log.txt.");
-  print_row("9. Esta ajuda.");
-  print_row("10. Encerra.");
+  print_row("5. Recozimento simulado. Uma execução, semente 1.");
+  print_row("6. Branch and Bound. Pede o limite em segundos.");
+  print_row("7. Compara nas pastas armazem, n8, n10, n12, n15 e n20.");
+  print_row("8. Mostra o último posicionamento e o tempo.");
+  print_row("9. Mostra o log gravado em resultados/log.txt.");
+  print_row("10. Esta ajuda.");
+  print_row("11. Encerra.");
   print_rule("");
   std::cout << GREEN << ">>> Pressione Enter para voltar ao menu...\n" << RESET;
 }

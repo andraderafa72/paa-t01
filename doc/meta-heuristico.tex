@@ -1,0 +1,330 @@
+\documentclass[conference,a4paper]{IEEEtran}
+
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{url}
+
+\begin{document}
+
+\title{Recozimento simulado para alocação\\
+de produtos em armazém}
+
+\author{\IEEEauthorblockN{Rafael Andrade Mirapalheta}
+\IEEEauthorblockA{Universidade Federal do Rio Grande do Norte\\
+Natal, Brasil}}
+
+\maketitle
+
+\begin{abstract}
+A heurística do primeiro relatório para num ótimo local de trocas.
+O Branch and Bound do segundo certifica esse custo até 12 produtos e, em 15 e 20, não o melhora em 20 minutos.
+Este relatório pergunta se um recozimento simulado, partido dessa heurística, sai do ótimo local e reduz o gap quando o ótimo é conhecido.
+A busca aceita um movimento pior com probabilidade que cai junto com a temperatura, e a vizinhança inclui a realocação para uma posição vazia.
+Onde o ótimo está provado, o melhor recozimento tem gap zero, também em n10 e n12, em que a heurística ficava 0,47\% e 1,09\% acima.
+Em n12 as dez sementes atingiram o ótimo.
+Em n15 e n20 as dez ficaram abaixo do incumbente de 20 minutos.
+De n50 a n200 a queda adicional sobre a heurística vai de 0,14\% a 6,73\%.
+Em n200 o tempo médio de uma semente foi 2,1~s.
+\end{abstract}
+
+\begin{IEEEkeywords}
+recozimento simulado, meta-heurística, alocação em armazém, gap de otimalidade
+\end{IEEEkeywords}
+
+\section{Introdução}
+O relatório da heurística constrói a alocação por um guloso de frequência e depois troca posições enquanto o custo total diminui.
+O custo de cada troca é incremental.
+Nas instâncias de 20 a 200 produtos o custo cai de cerca de 21\% a 39\% em relação ao guloso.
+A busca com recálculo completo chega ao mesmo valor.
+As duas param quando nenhuma troca melhora o custo.
+Esse ponto é um ótimo local da vizinhança de trocas, não um certificado de otimalidade.
+
+O relatório do exato mede a distância até o ótimo enquanto a prova cabe num limite de tempo.
+Até 12 produtos o ótimo é provado e o gap da heurística não passa de 1,09\%.
+Em 15 e 20 produtos a busca de 20 minutos termina no mesmo custo da heurística.
+A partir de 50 produtos a comparação daquele relatório volta a ser só guloso contra heurística.
+
+A pergunta deste relatório é se uma meta-heurística que pode aceitar um custo maior, e que também move um produto para uma posição vazia, reduz o que a troca gulosa deixou na mesa.
+A hipótese é que, nas instâncias com ótimo provado, o recozimento fecha o gap da heurística, e que, nas demais, melhora o ótimo local com tempo da ordem de uma execução da heurística, não da ordem do exato.
+
+O recozimento simulado vem do trabalho de Kirkpatrick, Gelatt e Vecchi \cite{kirkpatrick1983}.
+A temperatura alta aceita movimentos piores com frequência.
+A temperatura baixa passa a se comportar como uma busca local.
+A solução inicial é a heurística já medida, para que a comparação isole o que o recozimento acrescenta depois do ótimo local de trocas.
+
+O modelo é o dos dois relatórios.
+Há \(n\) produtos e \(m\) posições, com \(m \ge n\).
+O produto \(i\) tem volume \(v_i\) e frequência \(d_i\); a posição \(j\) tem capacidade \(C_j\) e custo de acesso \(c_j\).
+Cada produto ocupa uma posição, cada posição recebe no máximo um produto, e \(v_i\) não pode exceder \(C_j\).
+Com pesos \(\alpha, \beta \ge 0\), minimiza-se \(\alpha C_{\mathrm{acesso}} + \beta C_{\mathrm{sep}}\).
+O acesso é linear na frequência e no custo da posição.
+A separação soma, para cada par, a coocorrência vezes a distância entre as posições escolhidas.
+
+\section{Método}
+
+\subsection{Algoritmo}
+A execução parte da heurística incremental.
+O relógio inclui essa construção.
+A solução corrente e a melhor encontrada começam iguais a ela.
+Dois mapas andam juntos: a posição de cada produto e o produto de cada posição.
+Posição sem produto fica marcada como vazia.
+Nas instâncias geradas, \(m = n + \lfloor n/5 \rfloor\), então há posições vazias.
+A busca local dos relatórios anteriores não as usa: só troca dois produtos já alocados.
+
+Cada movimento é um sorteio.
+Se existe posição vazia, metade das tentativas troca dois produtos e metade realoca um produto para uma posição vazia.
+Sem posição vazia, só há troca.
+A troca usa a mesma viabilidade e o mesmo delta incremental da heurística.
+A realocação exige que o volume caiba na posição de destino.
+O delta dela segue a mesma conta: a variação de acesso do produto movido, mais a variação de separação dele com cada outro produto já posicionado.
+Um movimento inviável é descartado e outro é sorteado, até 20 tentativas.
+Se nenhuma vingar, a iteração passa em branco.
+O custo corrente soma o delta.
+No fim, a função objetivo inteira confere o custo da melhor alocação e o da alocação corrente, e fica a de menor custo.
+
+A temperatura inicial não é um número fixo.
+Cem movimentos válidos são avaliados na solução da heurística, sem aplicá-los.
+Se \(\overline{\Delta}\) é a média dos que aumentam o custo,
+\begin{equation}
+T_0 = \frac{-\overline{\Delta}}{\ln 0{,}8}.
+\end{equation}
+Essa escolha deixa a aceitação inicial de um pioramento médio perto de 80\%.
+Em \texttt{armazem} a temperatura inicial ficou em 109.
+Em n200, na melhor semente, ficou em 86\,207.
+Um valor fixo não acompanharia essa escala.
+Se a amostra não tiver pioramento, a heurística é devolvida.
+
+Enquanto a temperatura \(T\) estiver acima de \(T_0 \times 10^{-4}\), a busca avalia \(10n\) movimentos.
+Um movimento com \(\Delta < 0\) entra.
+Um movimento com \(\Delta \ge 0\) entra com probabilidade
+\begin{equation}
+P = e^{-\Delta / T}.
+\end{equation}
+A melhor alocação é copiada quando o custo corrente a supera.
+Ao fim do patamar, \(T \leftarrow 0{,}95\, T\).
+São cerca de 180 patamares.
+O trabalho extra, fora a heurística inicial, é da ordem de \(O(n^2)\): cada delta olha os outros produtos, e o número de deltas cresce com \(n\).
+
+\subsection{Metodologia experimental}
+O programa está em C++17.
+Esta suíte foi compilada com \texttt{-O3}.
+Os custos do guloso e da heurística coincidem com os dos relatórios anteriores.
+Os tempos da heurística, da busca com recálculo completo e do recozimento são desta compilação e desta máquina.
+Os tempos do Branch and Bound são os publicados no relatório do exato, compilado com \texttt{-O2}.
+Entram aqui como ordem de grandeza da prova, não como relógio comparado instrução a instrução.
+
+As instâncias são as dos dois relatórios, geradas com semente 21.
+O nome n\(k\) designa a instância com \(k\) produtos.
+Cada tamanho é sorteado de novo, com a mesma semente.
+\texttt{armazem} tem 4 produtos e 5 posições, e a capacidade elimina alguns pares.
+Nas demais, a capacidade comporta qualquer produto.
+O recozimento rodou nas nove: \texttt{armazem}, n8, n10, n12, n15, n20, n50, n100 e n200.
+
+O algoritmo é probabilístico.
+Cada instância foi resolvida dez vezes, com sementes 1 a 10 do gerador \texttt{mt19937}.
+As tabelas registram o melhor custo, a média e o pior.
+O arquivo da instância guarda a alocação da melhor semente.
+A semente vencedora, a média e o pior estão em \texttt{resultados/recozimento.txt}.
+Cada uma das dez execuções está em \texttt{resultados/exp-recozimento.csv}.
+
+O gap de um custo \(C\) contra uma referência \(R\) é \((C - R)/R \times 100\).
+Em \texttt{armazem}, n8, n10 e n12, \(R\) é o ótimo provado no relatório do exato.
+Em n15 e n20, \(R\) é o incumbente da busca de 20 minutos, que naquele relatório coincidiu com a heurística.
+O asterisco marca esse caso.
+Gap negativo significa custo abaixo do incumbente.
+Não é certificado de otimalidade.
+De n50 a n200 não há referência exata.
+A queda contra a heurística é \((C_H - C)/C_H \times 100\).
+
+\section{Resultados e discussão}
+Todas as alocações posicionaram todos os produtos e respeitaram a capacidade.
+A busca local com recálculo completo atingiu o mesmo custo da heurística em todas as instâncias, como nos relatórios anteriores.
+As tabelas usam a heurística como representante das duas quando o assunto é custo.
+A Tabela~\ref{tab:comparacao} cobre as instâncias em que o exato fornece uma referência.
+A Tabela~\ref{tab:esforco} compara o tempo.
+A Tabela~\ref{tab:grandes} cobre n50, n100 e n200.
+
+\begin{table}[H]
+\caption{Custo do guloso, da heurística e do recozimento nas instâncias com referência do exato.
+SA melhor, SA média e SA pior são as dez sementes.
+Em n15 e n20 a referência do gap é o incumbente de 20 minutos, não o ótimo.
+O asterisco marca esse caso.}
+\label{tab:comparacao}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|r|r|r|r|r|r|r|}
+\hline
+Instância & Guloso & Heurística & SA melhor & SA média & SA pior & Gap H (\%) & Gap SA (\%) \\
+\hline
+armazém & 77 & 73 & 73 & 73 & 73 & 0 & 0 \\
+n8 & 1\,979 & 1\,782 & 1\,782 & 1\,782 & 1\,782 & 0 & 0 \\
+n10 & 3\,554 & 2\,763 & 2\,750 & 2\,751{,}6 & 2\,758 & 0{,}47 & 0 \\
+n12 & 4\,873 & 3\,984 & 3\,941 & 3\,941 & 3\,941 & 1{,}09 & 0 \\
+n15 & 7\,214 & 5\,736 & 5\,724 & 5\,725{,}1 & 5\,735 & 0$^{*}$ & $-0{,}21$$^{*}$ \\
+n20 & 13\,717 & 10\,886 & 10\,746 & 10\,774{,}4 & 10\,883 & 0$^{*}$ & $-1{,}29$$^{*}$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\caption{Tempo de uma execução da heurística, tempo médio de uma semente do recozimento, e tempo do exato publicado no outro relatório.
+O tempo do recozimento inclui a construção da heurística.
+O exato foi medido em outra compilação.}
+\label{tab:esforco}
+\centering
+\begin{tabular}{|l|r|r|r|}
+\hline
+Instância & Heurística & Recozimento & Exato \\
+\hline
+armazém & $<0{,}1$~ms & 1{,}2~ms & $<0{,}1$~ms \\
+n8 & $<0{,}1$~ms & 1{,}9~ms & 6{,}0~ms \\
+n10 & $<0{,}1$~ms & 1{,}9~ms & 0{,}96~s \\
+n12 & $<0{,}1$~ms & 1{,}7~ms & 58{,}5~s \\
+n15 & $<0{,}1$~ms & 1{,}9~ms & 20~min \\
+n20 & $<0{,}1$~ms & 3{,}3~ms & 20~min \\
+\hline
+\end{tabular}
+\end{table}
+
+Em \texttt{armazem} e em n8 a heurística já era o ótimo.
+As dez sementes permaneceram nele.
+O recozimento aceita pioras: na melhor semente de \texttt{armazem} houve 859 movimentos piores aceitos, e o melhor custo guardado continuou 73.
+Sair do ótimo e voltar não muda o gap.
+
+Em n10 a heurística paga 13 a mais que o ótimo de 2\,750 (0,47\%).
+A melhor semente alcança 2\,750.
+A média das dez é 2\,751{,}6, e a pior é 2\,758, ainda abaixo dos 2\,763 da heurística.
+O gap certificado da melhor execução é zero.
+O gap da média fica em 0,06\%.
+As sementes 1 e 10 pararam em 2\,758, 0,29\% acima do ótimo.
+As outras oito atingiram 2\,750.
+A semente 1 é a execução única do menu: ela não teria fechado o gap.
+
+Em n12 o ótimo provado é 3\,941.
+A heurística para em 3\,984, 43 acima (1,09\%).
+As dez sementes atingiram 3\,941.
+Média e pior coincidem com o melhor.
+O gap que o exato mediu em 58,5~s foi fechado em 1,7~ms de tempo médio, nesta compilação.
+O exato continua sendo o que prova o número.
+O recozimento é o que o encontra de novo, sem certificado.
+
+A composição do custo em n12 não repete o movimento da heurística em relação ao guloso.
+A heurística, contra o guloso, paga mais acesso para cortar separação.
+O recozimento, contra a heurística, faz o contrário neste tamanho: o acesso cai de 1\,972 para 1\,910 e a separação sobe de 2\,012 para 2\,031.
+A queda de 62 no acesso cobre o aumento de 19 na separação, e o saldo é o 43 que faltava para o ótimo.
+Em n10 o desenho é o da heurística: o acesso sobe de 1\,502 para 1\,618 e a separação cai de 1\,261 para 1\,132.
+Os dois caminhos aparecem na Tabela~\ref{tab:componentes}.
+
+Em n15 e n20 o relatório do exato parou no custo da heurística, 5\,736 e 10\,886.
+O recozimento fica abaixo nas dez sementes.
+O pior de n15 é 5\,735 e o pior de n20 é 10\,883.
+O melhor é 5\,724 e 10\,746, respectivamente 0,21\% e 1,29\% abaixo do incumbente.
+A média fica em 5\,725{,}1 e 10\,774{,}4.
+O gap negativo diz que existe alocação melhor do que a que a busca de 20 minutos guardou.
+Não diz qual é o ótimo, nem quanto ainda falta.
+O teto daquele Branch and Bound pode ser atualizado com esse custo.
+A prova continua em aberto.
+
+\begin{table}[H]
+\caption{Acesso e separação da heurística e da melhor semente do recozimento.
+Em \texttt{armazem} e n8 os dois custos coincidem com a heurística e a linha seria repetida.}
+\label{tab:componentes}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+Instância & Acesso H & Sep.\ H & Acesso SA & Sep.\ SA \\
+\hline
+n10 & 1\,502 & 1\,261 & 1\,618 & 1\,132 \\
+n12 & 1\,972 & 2\,012 & 1\,910 & 2\,031 \\
+n15 & 2\,986 & 2\,750 & 3\,096 & 2\,628 \\
+n20 & 5\,990 & 4\,896 & 6\,420 & 4\,326 \\
+n50 & 45\,908 & 18\,584 & 46\,230 & 18\,172 \\
+n100 & 192\,424 & 61\,475 & 199\,680 & 42\,213 \\
+n200 & 793\,994 & 231\,939 & 827\,940 & 128\,905 \\
+\hline
+\end{tabular}}
+\end{table}
+
+De n15 a n200, fora o caso n12, o recozimento paga mais acesso e corta separação, que é o mesmo sentido da heurística em relação ao guloso.
+Em n200 a separação cai de 231\,939 para 128\,905 e o acesso sobe de 793\,994 para 827\,940.
+O saldo é a queda de 69\,088 no total, de 1\,025\,933 para 956\,845.
+
+\begin{table}[H]
+\caption{Instâncias sem ótimo provado.
+A queda é do melhor recozimento em relação à heurística, não em relação ao ótimo.
+O tempo é o desta compilação.
+O do recozimento é a média das dez sementes e inclui a heurística inicial.
+A busca local é a de recálculo completo, o mesmo custo e outro tempo.}
+\label{tab:grandes}
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|r|r|r|r|r|r|r|r|}
+\hline
+Instância & Guloso & Heurística & SA melhor & SA média & SA pior & Queda (\%) & Tempo H & Tempo SA \\
+\hline
+n50 & 91\,622 & 64\,492 & 64\,402 & 64\,420{,}9 & 64\,452 & 0{,}14 & 4{,}9~ms & 13~ms \\
+n100 & 405\,356 & 253\,899 & 241\,893 & 242\,022{,}7 & 242\,367 & 4{,}73 & 101~ms & 131~ms \\
+n200 & 1\,692\,303 & 1\,025\,933 & 956\,845 & 965\,893{,}3 & 981\,199 & 6{,}73 & 1{,}9~s & 2{,}1~s \\
+\hline
+\end{tabular}}
+\end{table}
+
+Em n50 a heurística já tirou a maior parte do que o guloso perde.
+O recozimento tira mais 90, de 64\,492 para 64\,402 (0,14\%).
+A pior semente, 64\,452, continua abaixo da heurística.
+Em n100 a queda adicional é 4,73\%, de 253\,899 para 241\,893.
+A pior semente, 242\,367, ainda fica 4,5\% abaixo da heurística.
+Em n200 a melhor semente reduz 6,73\%.
+A média reduz 5,9\%, para 965\,893{,}3.
+A pior, 981\,199, reduz 4,4\% e fica 2,5\% acima da melhor.
+A melhora não é uma semente isolada.
+Contra o guloso, o melhor recozimento de n200 reduz 43,4\%, depois dos 39,4\% que a heurística já obtinha.
+
+O tempo cresce com \(n\), e permanece perto do tempo da heurística que serve de semente.
+Em n200 a heurística leva 1,9~s e uma semente do recozimento leva 2,1~s em média.
+A busca com recálculo completo, mesmo custo da heurística, levou 102~s nesta compilação.
+O relatório da heurística havia medido 117~s com \texttt{-O2}.
+O recozimento não troca esse regime pelo do exato: n12, que o Branch and Bound prova em 58,5~s, é reencontrado em milissegundos, sem a prova.
+
+\section{Conclusão}
+Onde o ótimo está provado, o melhor recozimento tem gap zero.
+Em \texttt{armazem} e n8 a heurística já estava lá, e as dez sementes permaneceram.
+Em n10 a melhor semente fecha os 0,47\% que a heurística deixava, e a pior ainda fica 0,29\% acima do ótimo.
+Em n12 as dez sementes fecham o 1,09\%.
+O exato é quem certificou esses números.
+O recozimento os alcança de novo, a partir da heurística, com a temperatura e a realocação.
+
+Em n15 e n20 as dez sementes ficam abaixo do incumbente de 20 minutos.
+O melhor fica 0,21\% e 1,29\% abaixo.
+Isso mostra uma alocação que a busca exata daquele corte não guardou.
+Não substitui o certificado.
+
+De n50 a n200 não há ótimo de referência.
+O recozimento melhora a heurística em 0,14\%, 4,73\% e 6,73\% no melhor caso, e a pior das dez sementes continua abaixo dela.
+Em n200 o corte vem da separação, com aumento menor do acesso.
+O tempo médio fica em 2,1~s, ao lado de 1,9~s da heurística e de 102~s do recálculo completo.
+
+A comparação não separa o efeito da temperatura do efeito da realocação.
+Os dois entram juntos, e a busca local anterior não realoca para posição vazia.
+Uma corrida só de trocas, com a mesma temperatura, diria quanto da queda é vizinhança nova.
+As instâncias, salvo \texttt{armazem}, não eliminam pares por capacidade, e saem de uma semente do gerador.
+Outra semente de instância pode mudar o tamanho da queda.
+As dez sementes do recozimento estimam a variabilidade da busca, não a das instâncias.
+O gap negativo de n15 e n20 continua sem prova.
+
+\section{Disponibilidade da implementação}
+O código-fonte dos algoritmos, as instâncias de teste e os resultados usados neste relatório estão no repositório \url{https://github.com/andraderafa72/paa-t01}.
+As instruções de compilação e de execução estão no arquivo \texttt{README.md}, na raiz desse repositório.
+
+\begin{thebibliography}{1}
+\bibitem{kirkpatrick1983}
+S.~Kirkpatrick, C.~D. Gelatt, and M.~P. Vecchi, ``Optimization by simulated annealing,'' \emph{Science}, vol.~220, no.~4598, pp.~671--680, 1983.
+\end{thebibliography}
+
+\end{document}
