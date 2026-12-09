@@ -11,7 +11,7 @@
 
 \begin{document}
 
-\title{Recozimento simulado para alocação\\
+\title{Simulated annealing para alocação\\
 de produtos em armazém}
 
 \author{\IEEEauthorblockN{Rafael Andrade Mirapalheta}
@@ -21,19 +21,13 @@ Natal, Brasil}}
 \maketitle
 
 \begin{abstract}
-A heurística do primeiro relatório para num ótimo local de trocas.
-O Branch and Bound do segundo certifica esse custo até 12 produtos e, em 15 e 20, não o melhora em 20 minutos.
-Este relatório pergunta se um recozimento simulado, partido dessa heurística, sai do ótimo local e reduz o gap quando o ótimo é conhecido.
-A busca aceita um movimento pior com probabilidade que cai junto com a temperatura, e a vizinhança inclui a realocação para uma posição vazia.
-Onde o ótimo está provado, o melhor recozimento tem gap zero, também em n10 e n12, em que a heurística ficava 0,47\% e 1,09\% acima.
-Em n12 as dez sementes atingiram o ótimo.
-Em n15 e n20 as dez ficaram abaixo do incumbente de 20 minutos.
-De n50 a n200 a queda adicional sobre a heurística vai de 0,14\% a 6,73\%.
-Em n200 o tempo médio de uma semente foi 2,1~s.
+A heurística do primeiro relatório termina num ótimo local da vizinhança de trocas, e o Branch and Bound do segundo certifica esse custo até 12 produtos, sem melhorá-lo em 15 e 20 no corte de 20 minutos.
+Este relatório investiga se aceitar movimentos que aumentam o custo, junto com a realocação para uma posição vazia, melhora essa busca local, com a probabilidade de um movimento pior caindo junto com a temperatura.
+Onde o ótimo está provado, o melhor simulated annealing tem gap zero, também em n10 e n12, em que a heurística ficava 0,47\% e 1,09\% acima, e em n12 as dez sementes atingiram o ótimo; em n15 e n20 as dez ficaram abaixo do incumbente de 20 minutos, enquanto de n50 a n200 a queda adicional sobre a heurística vai de 0,14\% a 6,73\%, com tempo médio de 2,1~s em n200.
 \end{abstract}
 
 \begin{IEEEkeywords}
-recozimento simulado, meta-heurística, alocação em armazém, gap de otimalidade
+simulated annealing, meta-heurística, alocação em armazém, gap de otimalidade
 \end{IEEEkeywords}
 
 \section{Introdução}
@@ -49,13 +43,12 @@ Até 12 produtos o ótimo é provado e o gap da heurística não passa de 1,09\%
 Em 15 e 20 produtos a busca de 20 minutos termina no mesmo custo da heurística.
 A partir de 50 produtos a comparação daquele relatório volta a ser só guloso contra heurística.
 
-A pergunta deste relatório é se uma meta-heurística que pode aceitar um custo maior, e que também move um produto para uma posição vazia, reduz o que a troca gulosa deixou na mesa.
-A hipótese é que, nas instâncias com ótimo provado, o recozimento fecha o gap da heurística, e que, nas demais, melhora o ótimo local com tempo da ordem de uma execução da heurística, não da ordem do exato.
+Este relatório investiga se aceitar movimentos que aumentam o custo, junto com a realocação para uma posição vazia, melhora a busca local anterior, com a hipótese de que o simulated annealing fecha o gap onde o ótimo está provado e, nas demais instâncias, melhora o ótimo local em tempo de uma execução da heurística.
 
-O recozimento simulado vem do trabalho de Kirkpatrick, Gelatt e Vecchi \cite{kirkpatrick1983}.
+O simulated annealing vem do trabalho de Kirkpatrick, Gelatt e Vecchi \cite{kirkpatrick1983}.
 A temperatura alta aceita movimentos piores com frequência.
 A temperatura baixa passa a se comportar como uma busca local.
-A solução inicial é a heurística já medida, para que a comparação isole o que o recozimento acrescenta depois do ótimo local de trocas.
+A solução inicial é a heurística já medida, para que a comparação isole o que o simulated annealing acrescenta depois do ótimo local de trocas.
 
 O modelo é o dos dois relatórios.
 Há \(n\) produtos e \(m\) posições, com \(m \ge n\).
@@ -76,16 +69,9 @@ Posição sem produto fica marcada como vazia.
 Nas instâncias geradas, \(m = n + \lfloor n/5 \rfloor\), então há posições vazias.
 A busca local dos relatórios anteriores não as usa: só troca dois produtos já alocados.
 
-Cada movimento é um sorteio.
-Se existe posição vazia, metade das tentativas troca dois produtos e metade realoca um produto para uma posição vazia.
-Sem posição vazia, só há troca.
-A troca usa a mesma viabilidade e o mesmo delta incremental da heurística.
-A realocação exige que o volume caiba na posição de destino.
-O delta dela segue a mesma conta: a variação de acesso do produto movido, mais a variação de separação dele com cada outro produto já posicionado.
-Um movimento inviável é descartado e outro é sorteado, até 20 tentativas.
-Se nenhuma vingar, a iteração passa em branco.
-O custo corrente soma o delta.
-No fim, a função objetivo inteira confere o custo da melhor alocação e o da alocação corrente, e fica a de menor custo.
+Cada movimento é sorteado. Quando há posição vazia, metade das tentativas troca dois produtos e metade realoca um produto para uma vaga; sem vaga, só há troca. A troca reaproveita a viabilidade e o delta incremental da heurística. A realocação só entra se o volume cabe no destino, e o delta soma a variação de acesso do produto movido à variação de separação dele com cada outro produto já posicionado.
+
+Um movimento inviável é descartado e outro é sorteado, até 20 tentativas. Se nenhuma vingar, a iteração passa em branco. O custo corrente soma o delta e, no fim, a função objetivo inteira confere o custo da melhor alocação e o da alocação corrente, ficando a de menor custo.
 
 A temperatura inicial não é um número fixo.
 Cem movimentos válidos são avaliados na solução da heurística, sem aplicá-los.
@@ -114,7 +100,7 @@ O trabalho extra, fora a heurística inicial, é da ordem de \(O(n^2)\): cada de
 O programa está em C++17.
 Esta suíte foi compilada com \texttt{-O3}.
 Os custos do guloso e da heurística coincidem com os dos relatórios anteriores.
-Os tempos da heurística, da busca com recálculo completo e do recozimento são desta compilação e desta máquina.
+Os tempos da heurística, da busca com recálculo completo e do simulated annealing são desta compilação e desta máquina.
 Os tempos do Branch and Bound são os publicados no relatório do exato, compilado com \texttt{-O2}.
 Entram aqui como ordem de grandeza da prova, não como relógio comparado instrução a instrução.
 
@@ -123,7 +109,7 @@ O nome n\(k\) designa a instância com \(k\) produtos.
 Cada tamanho é sorteado de novo, com a mesma semente.
 \texttt{armazem} tem 4 produtos e 5 posições, e a capacidade elimina alguns pares.
 Nas demais, a capacidade comporta qualquer produto.
-O recozimento rodou nas nove: \texttt{armazem}, n8, n10, n12, n15, n20, n50, n100 e n200.
+O simulated annealing rodou nas nove: \texttt{armazem}, n8, n10, n12, n15, n20, n50, n100 e n200.
 
 O algoritmo é probabilístico.
 Cada instância foi resolvida dez vezes, com sementes 1 a 10 do gerador \texttt{mt19937}.
@@ -150,7 +136,7 @@ A Tabela~\ref{tab:esforco} compara o tempo.
 A Tabela~\ref{tab:grandes} cobre n50, n100 e n200.
 
 \begin{table}[H]
-\caption{Custo do guloso, da heurística e do recozimento nas instâncias com referência do exato.
+\caption{Custo do guloso, da heurística e do simulated annealing nas instâncias com referência do exato.
 SA melhor, SA média e SA pior são as dez sementes.
 Em n15 e n20 a referência do gap é o incumbente de 20 minutos, não o ótimo.
 O asterisco marca esse caso.}
@@ -172,14 +158,15 @@ n20 & 13\,717 & 10\,886 & 10\,746 & 10\,774{,}4 & 10\,883 & 0$^{*}$ & $-1{,}29$$
 \end{table}
 
 \begin{table}[H]
-\caption{Tempo de uma execução da heurística, tempo médio de uma semente do recozimento, e tempo do exato publicado no outro relatório.
-O tempo do recozimento inclui a construção da heurística.
+\caption{Tempo de uma execução da heurística, tempo médio de uma semente do simulated annealing, e tempo do exato publicado no outro relatório.
+O tempo do simulated annealing inclui a construção da heurística.
 O exato foi medido em outra compilação.}
 \label{tab:esforco}
 \centering
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{|l|r|r|r|}
 \hline
-Instância & Heurística & Recozimento & Exato \\
+Instância & Heurística & Simulated annealing & Exato \\
 \hline
 armazém & $<0{,}1$~ms & 1{,}2~ms & $<0{,}1$~ms \\
 n8 & $<0{,}1$~ms & 1{,}9~ms & 6{,}0~ms \\
@@ -188,50 +175,34 @@ n12 & $<0{,}1$~ms & 1{,}7~ms & 58{,}5~s \\
 n15 & $<0{,}1$~ms & 1{,}9~ms & 20~min \\
 n20 & $<0{,}1$~ms & 3{,}3~ms & 20~min \\
 \hline
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Em \texttt{armazem} e em n8 a heurística já era o ótimo.
 As dez sementes permaneceram nele.
-O recozimento aceita pioras: na melhor semente de \texttt{armazem} houve 859 movimentos piores aceitos, e o melhor custo guardado continuou 73.
+O simulated annealing aceita pioras: na melhor semente de \texttt{armazem} houve 859 movimentos piores aceitos, e o melhor custo guardado continuou 73.
 Sair do ótimo e voltar não muda o gap.
 
-Em n10 a heurística paga 13 a mais que o ótimo de 2\,750 (0,47\%).
-A melhor semente alcança 2\,750.
-A média das dez é 2\,751{,}6, e a pior é 2\,758, ainda abaixo dos 2\,763 da heurística.
-O gap certificado da melhor execução é zero.
-O gap da média fica em 0,06\%.
-As sementes 1 e 10 pararam em 2\,758, 0,29\% acima do ótimo.
-As outras oito atingiram 2\,750.
-A semente 1 é a execução única do menu: ela não teria fechado o gap.
+Em n10 a heurística paga 13 a mais que o ótimo de 2\,750 (0,47\%). A melhor semente alcança esse valor, com gap certificado zero, enquanto a média das dez fica em 2\,751{,}6 (0,06\% acima do ótimo) e a pior, 2\,758, ainda abaixo dos 2\,763 da heurística. As sementes 1 e 10 pararam em 2\,758, 0,29\% acima do ótimo, e as outras oito atingiram 2\,750. Como a semente 1 é a execução única do menu, uma rodada só não teria fechado o gap.
 
-Em n12 o ótimo provado é 3\,941.
-A heurística para em 3\,984, 43 acima (1,09\%).
-As dez sementes atingiram 3\,941.
-Média e pior coincidem com o melhor.
-O gap que o exato mediu em 58,5~s foi fechado em 1,7~ms de tempo médio, nesta compilação.
-O exato continua sendo o que prova o número.
-O recozimento é o que o encontra de novo, sem certificado.
+Em n12 o ótimo provado é 3\,941 e a heurística para em 3\,984, 43 acima (1,09\%). As dez sementes atingiram 3\,941, de modo que média e pior coincidem com o melhor: o gap medido pelo exato em 58,5~s foi reencontrado em 1,7~ms de tempo médio nesta compilação, e a prova continua a cargo do Branch and Bound.
 
 A composição do custo em n12 não repete o movimento da heurística em relação ao guloso.
 A heurística, contra o guloso, paga mais acesso para cortar separação.
-O recozimento, contra a heurística, faz o contrário neste tamanho: o acesso cai de 1\,972 para 1\,910 e a separação sobe de 2\,012 para 2\,031.
+O simulated annealing, contra a heurística, faz o contrário neste tamanho: o acesso cai de 1\,972 para 1\,910 e a separação sobe de 2\,012 para 2\,031.
 A queda de 62 no acesso cobre o aumento de 19 na separação, e o saldo é o 43 que faltava para o ótimo.
 Em n10 o desenho é o da heurística: o acesso sobe de 1\,502 para 1\,618 e a separação cai de 1\,261 para 1\,132.
 Os dois caminhos aparecem na Tabela~\ref{tab:componentes}.
 
 Em n15 e n20 o relatório do exato parou no custo da heurística, 5\,736 e 10\,886.
-O recozimento fica abaixo nas dez sementes.
+O simulated annealing fica abaixo nas dez sementes.
 O pior de n15 é 5\,735 e o pior de n20 é 10\,883.
 O melhor é 5\,724 e 10\,746, respectivamente 0,21\% e 1,29\% abaixo do incumbente.
 A média fica em 5\,725{,}1 e 10\,774{,}4.
-O gap negativo diz que existe alocação melhor do que a que a busca de 20 minutos guardou.
-Não diz qual é o ótimo, nem quanto ainda falta.
-O teto daquele Branch and Bound pode ser atualizado com esse custo.
-A prova continua em aberto.
+O gap negativo mostra uma alocação melhor do que a guardada na busca de 20 minutos, útil como teto novo do Branch and Bound, enquanto a prova do ótimo continua em aberto.
 
 \begin{table}[H]
-\caption{Acesso e separação da heurística e da melhor semente do recozimento.
+\caption{Acesso e separação da heurística e da melhor semente do simulated annealing.
 Em \texttt{armazem} e n8 os dois custos coincidem com a heurística e a linha seria repetida.}
 \label{tab:componentes}
 \centering
@@ -251,15 +222,15 @@ n200 & 793\,994 & 231\,939 & 827\,940 & 128\,905 \\
 \end{tabular}}
 \end{table}
 
-De n15 a n200, fora o caso n12, o recozimento paga mais acesso e corta separação, que é o mesmo sentido da heurística em relação ao guloso.
+De n15 a n200, fora o caso n12, o simulated annealing paga mais acesso e corta separação, que é o mesmo sentido da heurística em relação ao guloso.
 Em n200 a separação cai de 231\,939 para 128\,905 e o acesso sobe de 793\,994 para 827\,940.
 O saldo é a queda de 69\,088 no total, de 1\,025\,933 para 956\,845.
 
 \begin{table}[H]
 \caption{Instâncias sem ótimo provado.
-A queda é do melhor recozimento em relação à heurística, não em relação ao ótimo.
+A queda é do melhor simulated annealing em relação à heurística, não em relação ao ótimo.
 O tempo é o desta compilação.
-O do recozimento é a média das dez sementes e inclui a heurística inicial.
+O do simulated annealing é a média das dez sementes e inclui a heurística inicial.
 A busca local é a de recálculo completo, o mesmo custo e outro tempo.}
 \label{tab:grandes}
 \centering
@@ -276,7 +247,7 @@ n200 & 1\,692\,303 & 1\,025\,933 & 956\,845 & 965\,893{,}3 & 981\,199 & 6{,}73 &
 \end{table}
 
 Em n50 a heurística já tirou a maior parte do que o guloso perde.
-O recozimento tira mais 90, de 64\,492 para 64\,402 (0,14\%).
+O simulated annealing tira mais 90, de 64\,492 para 64\,402 (0,14\%).
 A pior semente, 64\,452, continua abaixo da heurística.
 Em n100 a queda adicional é 4,73\%, de 253\,899 para 241\,893.
 A pior semente, 242\,367, ainda fica 4,5\% abaixo da heurística.
@@ -284,39 +255,20 @@ Em n200 a melhor semente reduz 6,73\%.
 A média reduz 5,9\%, para 965\,893{,}3.
 A pior, 981\,199, reduz 4,4\% e fica 2,5\% acima da melhor.
 A melhora não é uma semente isolada.
-Contra o guloso, o melhor recozimento de n200 reduz 43,4\%, depois dos 39,4\% que a heurística já obtinha.
+Contra o guloso, o melhor simulated annealing de n200 reduz 43,4\%, depois dos 39,4\% que a heurística já obtinha.
 
 O tempo cresce com \(n\), e permanece perto do tempo da heurística que serve de semente.
-Em n200 a heurística leva 1,9~s e uma semente do recozimento leva 2,1~s em média.
+Em n200 a heurística leva 1,9~s e uma semente do simulated annealing leva 2,1~s em média.
 A busca com recálculo completo, mesmo custo da heurística, levou 102~s nesta compilação.
 O relatório da heurística havia medido 117~s com \texttt{-O2}.
-O recozimento não troca esse regime pelo do exato: n12, que o Branch and Bound prova em 58,5~s, é reencontrado em milissegundos, sem a prova.
+O simulated annealing não troca esse regime pelo do exato: n12, que o Branch and Bound prova em 58,5~s, é reencontrado em milissegundos, sem a prova.
 
 \section{Conclusão}
-Onde o ótimo está provado, o melhor recozimento tem gap zero.
-Em \texttt{armazem} e n8 a heurística já estava lá, e as dez sementes permaneceram.
-Em n10 a melhor semente fecha os 0,47\% que a heurística deixava, e a pior ainda fica 0,29\% acima do ótimo.
-Em n12 as dez sementes fecham o 1,09\%.
-O exato é quem certificou esses números.
-O recozimento os alcança de novo, a partir da heurística, com a temperatura e a realocação.
+Onde o ótimo está provado, o simulated annealing o alcança de novo a partir da heurística, pela temperatura e pela realocação. Em \texttt{armazem} e n8 ela já estava no ótimo e as dez sementes permaneceram; em n12 as dez fecham o 1,09\% que a heurística deixava. Em n10 a melhor semente fecha os 0,47\%, mas a semente única do menu, a de número 1, parou 0,29\% acima, de modo que uma execução só não bastaria para afirmar o ótimo.
 
-Em n15 e n20 as dez sementes ficam abaixo do incumbente de 20 minutos.
-O melhor fica 0,21\% e 1,29\% abaixo.
-Isso mostra uma alocação que a busca exata daquele corte não guardou.
-Não substitui o certificado.
+Em n15 e n20 aparece alocação melhor que o corte de 20 minutos, 0,21\% e 1,29\% abaixo do incumbente no melhor caso. De n50 a n200, sem ótimo de referência, o ganho sobre a heurística cresce com o tamanho, de 0,14\% a 6,73\% no melhor caso, e a pior das dez sementes continua abaixo dela. Em n200 esse corte vem da separação, com aumento menor do acesso. O tempo permanece ao lado da heurística: 2,1~s contra 1,9~s, longe dos 102~s do recálculo completo.
 
-De n50 a n200 não há ótimo de referência.
-O recozimento melhora a heurística em 0,14\%, 4,73\% e 6,73\% no melhor caso, e a pior das dez sementes continua abaixo dela.
-Em n200 o corte vem da separação, com aumento menor do acesso.
-O tempo médio fica em 2,1~s, ao lado de 1,9~s da heurística e de 102~s do recálculo completo.
-
-A comparação não separa o efeito da temperatura do efeito da realocação.
-Os dois entram juntos, e a busca local anterior não realoca para posição vazia.
-Uma corrida só de trocas, com a mesma temperatura, diria quanto da queda é vizinhança nova.
-As instâncias, salvo \texttt{armazem}, não eliminam pares por capacidade, e saem de uma semente do gerador.
-Outra semente de instância pode mudar o tamanho da queda.
-As dez sementes do recozimento estimam a variabilidade da busca, não a das instâncias.
-O gap negativo de n15 e n20 continua sem prova.
+A comparação junta temperatura e realocação, e a busca local anterior não usa posição vazia, de modo que uma corrida só de trocas, com a mesma temperatura, diria quanto da queda é vizinhança nova. As instâncias, salvo \texttt{armazem}, saem de uma semente do gerador e a capacidade não elimina pares; outra semente de instância pode mudar o tamanho da queda. As dez sementes do simulated annealing estimam a variabilidade da busca. O gap negativo de n15 e n20 continua sem prova.
 
 \section{Disponibilidade da implementação}
 O código-fonte dos algoritmos, as instâncias de teste e os resultados usados neste relatório estão no repositório \url{https://github.com/andraderafa72/paa-t01}.
