@@ -1,0 +1,12 @@
+Instancia: n100
+Produtos: 100
+Posicoes: 120
+Algoritmo: Busca local por trocas
+Custo de acesso: 192424
+Custo de separacao: 61475
+Custo total: 253899
+Tempo (ms): 3765.01
+Movimentos avaliados: 940600
+Ocupacao (%): 30.9545
+Validade: válida
+Resumo: 100 de 100 produtos posicionados. Trocas aceitas: 188.

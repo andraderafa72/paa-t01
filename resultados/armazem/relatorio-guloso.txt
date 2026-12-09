@@ -1,0 +1,12 @@
+Instancia: armazem
+Produtos: 4
+Posicoes: 5
+Algoritmo: Guloso por frequência
+Custo de acesso: 51
+Custo de separacao: 26
+Custo total: 77
+Tempo (ms): 0.017958
+Movimentos avaliados: 11
+Ocupacao (%): 40
+Validade: válida
+Resumo: 4 de 4 produtos posicionados.

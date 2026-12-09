@@ -1,0 +1,12 @@
+Instancia: n10
+Produtos: 10
+Posicoes: 12
+Algoritmo: Heurística aprimorada
+Custo de acesso: 1502
+Custo de separacao: 1261
+Custo total: 2763
+Tempo (ms): 0.024709
+Movimentos avaliados: 370
+Ocupacao (%): 31.3636
+Validade: válida
+Resumo: 10 de 10 produtos posicionados. Trocas aceitas: 6.

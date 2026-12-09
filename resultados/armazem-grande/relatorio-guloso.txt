@@ -1,0 +1,12 @@
+Instancia: armazem-grande
+Produtos: 100
+Posicoes: 120
+Algoritmo: Guloso por frequência
+Custo de acesso: 143623
+Custo de separacao: 261086
+Custo total: 404709
+Tempo (ms): 0.007708
+Movimentos avaliados: 5050
+Ocupacao (%): 31.9091
+Validade: válida
+Resumo: 100 de 100 produtos posicionados.

@@ -1,0 +1,22 @@
+Instancia: n10
+Produtos: 10
+Posicoes: 12
+Algoritmo: Branch and Bound
+Custo de acesso: 1618
+Custo de separacao: 1132
+Custo total: 2750
+Tempo (ms): 1662.14
+Movimentos avaliados: 11344371
+Ocupacao (%): 31.3636
+Validade: válida
+Resumo: 10 de 10 produtos posicionados. Ótimo provado. Nós: 11344371. Podas: 8959917.
+Nos explorados: 11344371
+Ramos podados: 8959917
+Otimo provado: sim
+Custo guloso: 3554
+Custo busca local: 2763
+Custo heuristica: 2763
+Gap guloso (%): 29.24
+Gap busca local (%): 0.47
+Gap heuristica (%): 0.47
+Gap certificado: sim

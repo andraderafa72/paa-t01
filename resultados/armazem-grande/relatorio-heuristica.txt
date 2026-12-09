@@ -1,0 +1,12 @@
+Instancia: armazem-grande
+Produtos: 100
+Posicoes: 120
+Algoritmo: Heurística aprimorada
+Custo de acesso: 186443
+Custo de separacao: 86145
+Custo total: 272588
+Tempo (ms): 109.954
+Movimentos avaliados: 861400
+Ocupacao (%): 31.9091
+Validade: válida
+Resumo: 100 de 100 produtos posicionados. Trocas aceitas: 172.

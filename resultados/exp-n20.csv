@@ -1,0 +1,64 @@
+instancia,algoritmo,acesso,separacao,total,ms,movimentos,valida
+n20-s03,Guloso por frequência,6702,9923,16625,0.002459,210,1
+n20-s03,Busca local por trocas,7694,6088,13782,0.970666,4010,1
+n20-s03,Heurística aprimorada,7694,6088,13782,0.127458,4010,1
+n20-s04,Guloso por frequência,7490,7862,15352,0.001208,210,1
+n20-s04,Busca local por trocas,8002,5690,13692,0.62975,2680,1
+n20-s04,Heurística aprimorada,8002,5690,13692,0.079,2680,1
+n20-s05,Guloso por frequência,9066,9209,18275,0.001167,210,1
+n20-s05,Busca local por trocas,9572,6866,16438,0.630333,2680,1
+n20-s05,Heurística aprimorada,9572,6866,16438,0.099209,2680,1
+n20-s02,Guloso por frequência,7162,8040,15202,0.00225,210,1
+n20-s02,Busca local por trocas,8014,5692,13706,0.684625,2870,1
+n20-s02,Heurística aprimorada,8014,5692,13706,0.101625,2870,1
+n20-c07,Guloso por frequência,8430,7394,15824,0.001958,214,1
+n20-c07,Busca local por trocas,8804,5599,14403,0.391791,2684,1
+n20-c07,Heurística aprimorada,8804,5599,14403,0.053834,2684,1
+n20-c09,Guloso por frequência,8606,7328,15934,0.003083,210,1
+n20-c09,Busca local por trocas,9114,5546,14660,0.47475,2870,1
+n20-c09,Heurística aprimorada,9114,5546,14660,0.067416,2870,1
+n20-c08,Guloso por frequência,5254,8960,14214,0.0025,222,1
+n20-c08,Busca local por trocas,5520,7143,12663,0.384916,2312,1
+n20-c08,Heurística aprimorada,5520,7143,12663,0.053875,2312,1
+n20-c06,Guloso por frequência,7188,9522,16710,0.001667,210,1
+n20-c06,Busca local por trocas,7814,6586,14400,0.642333,3820,1
+n20-c06,Heurística aprimorada,7814,6586,14400,0.089834,3820,1
+n20-c01,Guloso por frequência,6262,8692,14954,0.002375,214,1
+n20-c01,Busca local por trocas,6940,5865,12805,0.517917,3064,1
+n20-c01,Heurística aprimorada,6940,5865,12805,0.07575,3064,1
+n20-s10,Guloso por frequência,4544,9212,13756,0.002083,210,1
+n20-s10,Busca local por trocas,5180,5577,10757,0.589,2300,1
+n20-s10,Heurística aprimorada,5180,5577,10757,0.068458,2300,1
+n20-s09,Guloso por frequência,5714,9944,15658,0.001,210,1
+n20-s09,Busca local por trocas,6866,5429,12295,0.898042,3630,1
+n20-s09,Heurística aprimorada,6866,5429,12295,0.117167,3630,1
+n20-s07,Guloso por frequência,5114,7763,12877,0.001125,210,1
+n20-s07,Busca local por trocas,5600,5442,11042,0.632417,2680,1
+n20-s07,Heurística aprimorada,5600,5442,11042,0.079583,2680,1
+n20-s01,Guloso por frequência,5162,8402,13564,0.001084,210,1
+n20-s01,Busca local por trocas,5866,5813,11679,0.628917,2680,1
+n20-s01,Heurística aprimorada,5866,5813,11679,0.079041,2680,1
+n20-s06,Guloso por frequência,6490,8276,14766,0.000875,210,1
+n20-s06,Busca local por trocas,7030,5894,12924,0.873083,3630,1
+n20-s06,Heurística aprimorada,7030,5894,12924,0.1085,3630,1
+n20-cap,Guloso por frequência,7354,9184,16538,0.002792,243,1
+n20-cap,Busca local por trocas,7620,8116,15736,0.31475,2523,1
+n20-cap,Heurística aprimorada,7620,8116,15736,0.044042,2523,1
+n20-s08,Guloso por frequência,8260,8487,16747,0.000917,210,1
+n20-s08,Busca local por trocas,8736,5941,14677,1.11738,4580,1
+n20-s08,Heurística aprimorada,8736,5941,14677,0.138292,4580,1
+n20-c04,Guloso por frequência,6058,9538,15596,0.001458,210,1
+n20-c04,Busca local por trocas,7482,5987,13469,0.3625,2490,1
+n20-c04,Heurística aprimorada,7482,5987,13469,0.049959,2490,1
+n20-c03,Guloso por frequência,5540,7866,13406,0.001375,210,1
+n20-c03,Busca local por trocas,5954,6009,11963,0.404959,2490,1
+n20-c03,Heurística aprimorada,5954,6009,11963,0.057583,2490,1
+n20-c02,Guloso por frequência,6370,10089,16459,0.001458,214,1
+n20-c02,Busca local por trocas,7346,5748,13094,0.419334,2874,1
+n20-c02,Heurística aprimorada,7346,5748,13094,0.057917,2874,1
+n20-c05,Guloso por frequência,7492,6860,14352,0.001041,210,1
+n20-c05,Busca local por trocas,8174,4446,12620,0.71175,3630,1
+n20-c05,Heurística aprimorada,8174,4446,12620,0.097458,3630,1
+n20-c10,Guloso por frequência,7134,8442,15576,0.00125,210,1
+n20-c10,Busca local por trocas,7744,5898,13642,0.547417,2870,1
+n20-c10,Heurística aprimorada,7744,5898,13642,0.087667,2870,1

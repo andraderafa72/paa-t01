@@ -1,0 +1,12 @@
+Instancia: n10
+Produtos: 10
+Posicoes: 12
+Algoritmo: Recozimento simulado
+Custo de acesso: 1470
+Custo de separacao: 1288
+Custo total: 2758
+Tempo (ms): 2.61117
+Movimentos avaliados: 18470
+Ocupacao (%): 31.3636
+Validade: válida
+Resumo: 10 de 10 produtos posicionados. Trocas: 4311. Realocações: 580. Pioras aceitas: 2332. Temperatura inicial: 1711.99.

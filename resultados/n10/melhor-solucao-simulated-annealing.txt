@@ -1,0 +1,14 @@
+Instancia: n10
+Algoritmo: Recozimento simulado
+Custo total: 2750
+Posicao;ProdutoId;Produto;Volume;Capacidade;Frequencia
+1;4;Produto 4;9;21;154
+2;5;Produto 5;10;22;40
+3;2;Produto 2;4;23;50
+4;1;Produto 1;10;24;76
+5;8;Produto 8;12;20;10
+6;9;Produto 9;8;21;96
+7;6;Produto 6;3;22;38
+8;3;Produto 3;2;23;108
+9;10;Produto 10;3;24;2
+10;7;Produto 7;8;20;52

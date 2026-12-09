@@ -1,0 +1,28 @@
+instancia | n | guloso | busca local | heuristica | sa melhor | sa media | sa pior | semente melhor | tempo sa medio ms | gap heuristica % | gap sa melhor % | queda sa vs heuristica % | referencia
+armazem | 4 | 77 | 73 | 73 | 73 | 73 | 73 | 1 | 1.2 | 0.00 | 0.00 | 0.00 | otimo 73
+n8 | 8 | 1979 | 1782 | 1782 | 1782 | 1782 | 1782 | 1 | 1.9 | 0.00 | 0.00 | 0.00 | otimo 1782
+n10 | 10 | 3554 | 2763 | 2763 | 2750 | 2751.6 | 2758 | 2 | 1.9 | 0.47 | 0.00 | 0.47 | otimo 2750
+n12 | 12 | 4873 | 3984 | 3984 | 3941 | 3941 | 3941 | 1 | 1.7 | 1.09 | 0.00 | 1.08 | otimo 3941
+n15 | 15 | 7214 | 5736 | 5736 | 5724 | 5725.1 | 5735 | 1 | 1.9 | 0.00* | -0.21* | 0.21 | incumbente 5736
+n20 | 20 | 13717 | 10886 | 10886 | 10746 | 10774.4 | 10883 | 4 | 3.3 | 0.00* | -1.29* | 1.29 | incumbente 10886
+n50 | 50 | 91622 | 64492 | 64492 | 64402 | 64420.9 | 64452 | 7 | 13.1 |  |  | 0.14 | sem exato
+n100 | 100 | 405356 | 253899 | 253899 | 241893 | 242022.7 | 242367 | 3 | 130.6 |  |  | 4.73 | sem exato
+n200 | 200 | 1692303 | 1025933 | 1025933 | 956845 | 965893.3 | 981199 | 7 | 2075.5 |  |  | 6.73 | sem exato
+* gap contra o incumbente de 20 min, sem certificado de otimalidade.
+Gap = (custo - referencia) / referencia * 100.
+Queda = (heuristica - melhor recozimento) / heuristica * 100.
+Dez sementes, 1 a 10. O relatorio da pasta guarda a melhor semente.
+Busca local e heuristica coincidiram em todas as instâncias.
+Todas as alocações são válidas.
+
+acesso e separacao da melhor semente
+instancia | acesso guloso | sep guloso | acesso heuristica | sep heuristica | acesso sa | sep sa
+armazem | 51 | 26 | 52 | 21 | 52 | 21
+n8 | 980 | 999 | 1022 | 760 | 1022 | 760
+n10 | 1284 | 2270 | 1502 | 1261 | 1618 | 1132
+n12 | 1770 | 3103 | 1972 | 2012 | 1910 | 2031
+n15 | 2784 | 4430 | 2986 | 2750 | 3096 | 2628
+n20 | 5204 | 8513 | 5990 | 4896 | 6420 | 4326
+n50 | 35212 | 56410 | 45908 | 18584 | 46230 | 18172
+n100 | 136820 | 268536 | 192424 | 61475 | 199680 | 42213
+n200 | 567460 | 1124843 | 793994 | 231939 | 827940 | 128905

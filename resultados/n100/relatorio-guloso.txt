@@ -1,0 +1,12 @@
+Instancia: n100
+Produtos: 100
+Posicoes: 120
+Algoritmo: Guloso por frequência
+Custo de acesso: 136820
+Custo de separacao: 268536
+Custo total: 405356
+Tempo (ms): 0.006583
+Movimentos avaliados: 5050
+Ocupacao (%): 30.9545
+Validade: válida
+Resumo: 100 de 100 produtos posicionados.

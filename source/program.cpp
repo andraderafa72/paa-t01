@@ -174,7 +174,7 @@ std::string algorithm_slug(const std::string& name) {
     return "busca-local";
   }
   if (name.find("Recozimento") != std::string::npos) {
-    return "recozimento";
+    return "simulated-annealing";
   }
   if (name.find("Heur") != std::string::npos) {
     return "heuristica";

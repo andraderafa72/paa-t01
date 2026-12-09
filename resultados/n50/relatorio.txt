@@ -1,0 +1,12 @@
+Instancia: n50
+Produtos: 50
+Posicoes: 60
+Algoritmo: Heurística aprimorada
+Custo de acesso: 45908
+Custo de separacao: 18584
+Custo total: 64492
+Tempo (ms): 5.62137
+Movimentos avaliados: 88250
+Ocupacao (%): 31.7273
+Validade: válida
+Resumo: 50 de 50 produtos posicionados. Trocas aceitas: 70.

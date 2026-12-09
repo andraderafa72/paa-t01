@@ -51,8 +51,8 @@ A tela mostra o posicionamento e, abaixo da tabela, o custo e o tempo.
 Ao fim de cada algoritmo o programa grava, em `resultados/<instancia>/`:
 
 - `relatorio.txt` e `melhor-solucao.txt`, com o último algoritmo executado
-- `relatorio-guloso.txt`, `relatorio-busca-local.txt`, `relatorio-heuristica.txt`, `relatorio-recozimento.txt` e `relatorio-branch-and-bound.txt`
-- `melhor-solucao-guloso.txt`, `melhor-solucao-busca-local.txt`, `melhor-solucao-heuristica.txt`, `melhor-solucao-recozimento.txt` e `melhor-solucao-branch-and-bound.txt`
+- `relatorio-guloso.txt`, `relatorio-busca-local.txt`, `relatorio-heuristica.txt`, `relatorio-simulated-annealing.txt` e `relatorio-branch-and-bound.txt`
+- `melhor-solucao-guloso.txt`, `melhor-solucao-busca-local.txt`, `melhor-solucao-heuristica.txt`, `melhor-solucao-simulated-annealing.txt` e `melhor-solucao-branch-and-bound.txt`
 
 A opção 7 grava `resultados/comparacao.txt`. O gap é `(custo - ótimo) / ótimo * 100`. Sem prova de otimalidade, o gap fica contra o incumbente. O recozimento entra com o melhor, a média e o pior das 10 sementes; o gap usa o melhor.
 

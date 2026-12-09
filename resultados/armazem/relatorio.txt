@@ -1,0 +1,22 @@
+Instancia: armazem
+Produtos: 4
+Posicoes: 5
+Algoritmo: Branch and Bound
+Custo de acesso: 52
+Custo de separacao: 21
+Custo total: 73
+Tempo (ms): 0.033875
+Movimentos avaliados: 38
+Ocupacao (%): 40
+Validade: válida
+Resumo: 4 de 4 produtos posicionados. Ótimo provado. Nós: 38. Podas: 25.
+Nos explorados: 38
+Ramos podados: 25
+Otimo provado: sim
+Custo guloso: 77
+Custo busca local: 73
+Custo heuristica: 73
+Gap guloso (%): 5.47945
+Gap busca local (%): 0
+Gap heuristica (%): 0
+Gap certificado: sim

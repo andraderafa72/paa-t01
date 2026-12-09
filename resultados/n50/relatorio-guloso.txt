@@ -1,0 +1,12 @@
+Instancia: n50
+Produtos: 50
+Posicoes: 60
+Algoritmo: Guloso por frequência
+Custo de acesso: 35212
+Custo de separacao: 56410
+Custo total: 91622
+Tempo (ms): 0.00325
+Movimentos avaliados: 1275
+Ocupacao (%): 31.7273
+Validade: válida
+Resumo: 50 de 50 produtos posicionados.

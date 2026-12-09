@@ -1,0 +1,8 @@
+Instancia: armazem
+Algoritmo: Guloso por frequência
+Custo total: 77
+Posicao;ProdutoId;Produto;Volume;Capacidade;Frequencia
+1;1;Produto A;2;10;10
+2;4;Produto D;5;6;9
+3;3;Produto C;3;9;5
+5;2;Produto B;8;20;1

@@ -1,0 +1,8 @@
+Instancia: armazem
+Algoritmo: Branch and Bound
+Custo total: 73
+Posicao;ProdutoId;Produto;Volume;Capacidade;Frequencia
+1;4;Produto D;5;10;9
+2;1;Produto A;2;6;10
+3;3;Produto C;3;9;5
+5;2;Produto B;8;20;1

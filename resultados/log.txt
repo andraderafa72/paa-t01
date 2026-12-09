@@ -1,0 +1,31 @@
+# instancia | algoritmo | custo | tempo | movimentos | validade
+armazem | Busca local por trocas | custo 73 | 0.024167 ms | 23 movimentos | válida
+armazem | Guloso por frequência | custo 77 | 0.001667 ms | 11 movimentos | válida
+armazem | Heurística aprimorada | custo 73 | 0.020334 ms | 23 movimentos | válida
+armazem-grande | Busca local por trocas | custo 272588 | 3580.03 ms | 861400 movimentos | válida
+armazem-grande | Guloso por frequência | custo 404709 | 0.007708 ms | 5050 movimentos | válida
+armazem-grande | Heurística aprimorada | custo 272588 | 109.954 ms | 861400 movimentos | válida
+n100 | Busca local por trocas | custo 253899 | 3765.01 ms | 940600 movimentos | válida
+n100 | Guloso por frequência | custo 405356 | 0.006583 ms | 5050 movimentos | válida
+n100 | Heurística aprimorada | custo 253899 | 116.437 ms | 940600 movimentos | válida
+n20 | Busca local por trocas | custo 10886 | 0.53075 ms | 3820 movimentos | válida
+n20 | Guloso por frequência | custo 13717 | 0.001292 ms | 210 movimentos | válida
+n20 | Heurística aprimorada | custo 10886 | 0.09075 ms | 3820 movimentos | válida
+n200 | Guloso por frequência | custo 1.6923e+06 | 0.015458 ms | 20100 movimentos | válida
+n200 | Heurística aprimorada | custo 1.02593e+06 | 2230.74 ms | 7064700 movimentos | válida
+n50 | Busca local por trocas | custo 64492 | 88.9943 ms | 88250 movimentos | válida
+n50 | Guloso por frequência | custo 91622 | 0.003083 ms | 1275 movimentos | válida
+n50 | Heurística aprimorada | custo 64492 | 6.61842 ms | 88250 movimentos | válida
+armazem | Branch and Bound | custo 73 | 0.033875 ms | 38 movimentos | válida
+n10 | Branch and Bound | custo 2750 | 1662.14 ms | 11344371 movimentos | válida
+n10 | Heurística aprimorada | custo 2763 | 0.024709 ms | 370 movimentos | válida
+n10 | Recozimento simulado | custo 2758 | 2.61117 ms | 18470 movimentos | válida
+armazem | Recozimento simulado | custo 73 | 1.52542 ms | 7322 movimentos | válida | melhor de 10, semente 1, media 73, pior 73
+n8 | Recozimento simulado | custo 1782 | 2.09208 ms | 14704 movimentos | válida | melhor de 10, semente 1, media 1782, pior 1782
+n10 | Recozimento simulado | custo 2750 | 1.94821 ms | 18470 movimentos | válida | melhor de 10, semente 2, media 2751.6, pior 2758
+n12 | Recozimento simulado | custo 3941 | 1.79471 ms | 22240 movimentos | válida | melhor de 10, semente 1, media 3941, pior 3941
+n15 | Recozimento simulado | custo 5724 | 2.05696 ms | 28375 movimentos | válida | melhor de 10, semente 1, media 5725.1, pior 5735
+n20 | Recozimento simulado | custo 10746 | 3.15679 ms | 39920 movimentos | válida | melhor de 10, semente 4, media 10774.4, pior 10883
+n50 | Recozimento simulado | custo 64402 | 13.0295 ms | 178350 movimentos | válida | melhor de 10, semente 7, media 64420.9, pior 64452
+n100 | Recozimento simulado | custo 241893 | 130.481 ms | 1120700 movimentos | válida | melhor de 10, semente 3, media 242023, pior 242367
+n200 | Recozimento simulado | custo 956845 | 2064.93 ms | 7424800 movimentos | válida | melhor de 10, semente 7, media 965893, pior 981199

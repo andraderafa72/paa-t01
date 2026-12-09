@@ -7,7 +7,7 @@
 *.dSYM/
 
 # o programa recria esta pasta
-/resultados/
+# /resultados/
 
 # LaTeX local; as figuras .png ficam
 doc/*.aux

@@ -1,0 +1,12 @@
+Instancia: armazem
+Produtos: 4
+Posicoes: 5
+Algoritmo: Heurística aprimorada
+Custo de acesso: 52
+Custo de separacao: 21
+Custo total: 73
+Tempo (ms): 0.013
+Movimentos avaliados: 23
+Ocupacao (%): 40
+Validade: válida
+Resumo: 4 de 4 produtos posicionados. Trocas aceitas: 1.

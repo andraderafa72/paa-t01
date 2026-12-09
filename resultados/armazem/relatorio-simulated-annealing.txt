@@ -1,0 +1,12 @@
+Instancia: armazem
+Produtos: 4
+Posicoes: 5
+Algoritmo: Recozimento simulado
+Custo de acesso: 52
+Custo de separacao: 21
+Custo total: 73
+Tempo (ms): 1.52542
+Movimentos avaliados: 7322
+Ocupacao (%): 40
+Validade: válida
+Resumo: 4 de 4 produtos posicionados. Trocas: 1409. Realocações: 269. Pioras aceitas: 859. Temperatura inicial: 109.302. Melhor de 10 sementes: semente 1. Media: 73.000. Pior: 73.000. Tempo medio: 1.177 ms.

@@ -1,0 +1,12 @@
+Instancia: n200
+Produtos: 200
+Posicoes: 240
+Algoritmo: Guloso por frequência
+Custo de acesso: 567460
+Custo de separacao: 1.12484e+06
+Custo total: 1.6923e+06
+Tempo (ms): 0.095334
+Movimentos avaliados: 20100
+Ocupacao (%): 31.0909
+Validade: válida
+Resumo: 200 de 200 produtos posicionados.

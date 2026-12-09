@@ -1,0 +1,24 @@
+Instancia: n20
+Algoritmo: Heurística aprimorada
+Custo total: 10886
+Posicao;ProdutoId;Produto;Volume;Capacidade;Frequencia
+1;1;Produto 1;10;21;76
+2;4;Produto 4;9;22;154
+3;3;Produto 3;2;23;108
+4;2;Produto 2;4;24;50
+5;14;Produto 14;5;20;54
+6;11;Produto 11;7;21;72
+7;18;Produto 18;9;22;86
+8;19;Produto 19;4;23;164
+9;15;Produto 15;2;24;68
+10;16;Produto 16;6;20;66
+11;7;Produto 7;8;21;52
+12;8;Produto 8;12;22;10
+13;5;Produto 5;10;23;40
+14;9;Produto 9;8;24;96
+15;12;Produto 12;9;20;34
+16;6;Produto 6;3;21;38
+17;13;Produto 13;9;22;60
+18;17;Produto 17;10;23;44
+19;10;Produto 10;3;24;2
+20;20;Produto 20;4;20;54

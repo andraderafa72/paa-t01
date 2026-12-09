@@ -1,0 +1,24 @@
+Instancia: n20
+Algoritmo: Guloso por frequência
+Custo total: 13717
+Posicao;ProdutoId;Produto;Volume;Capacidade;Frequencia
+1;19;Produto 19;4;21;164
+2;4;Produto 4;9;22;154
+3;3;Produto 3;2;23;108
+4;9;Produto 9;8;24;96
+5;18;Produto 18;9;20;86
+6;1;Produto 1;10;21;76
+7;11;Produto 11;7;22;72
+8;15;Produto 15;2;23;68
+9;16;Produto 16;6;24;66
+10;13;Produto 13;9;20;60
+11;14;Produto 14;5;21;54
+12;20;Produto 20;4;22;54
+13;7;Produto 7;8;23;52
+14;2;Produto 2;4;24;50
+15;17;Produto 17;10;20;44
+16;5;Produto 5;10;21;40
+17;6;Produto 6;3;22;38
+18;12;Produto 12;9;23;34
+19;8;Produto 8;12;24;10
+20;10;Produto 10;3;20;2

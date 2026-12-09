@@ -1,0 +1,12 @@
+Instancia: n50
+Produtos: 50
+Posicoes: 60
+Algoritmo: Recozimento simulado
+Custo de acesso: 46230
+Custo de separacao: 18172
+Custo total: 64402
+Tempo (ms): 13.0295
+Movimentos avaliados: 178350
+Ocupacao (%): 31.7273
+Validade: válida
+Resumo: 50 de 50 produtos posicionados. Trocas: 26318. Realocações: 3777. Pioras aceitas: 15049. Temperatura inicial: 19438.7. Melhor de 10 sementes: semente 7. Media: 64420.900. Pior: 64452.000. Tempo medio: 13.093 ms.
